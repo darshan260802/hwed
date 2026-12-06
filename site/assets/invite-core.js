@@ -413,33 +413,33 @@
   }
   const DOCK_CSS = `
     /* full-width bar: Congrats on the left, language + music on the right; the bar itself never blocks taps */
-    .invite-dock{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:90;display:flex;justify-content:space-between;align-items:center;gap:10px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;view-transition-name:invite-dock}
+    .invite-dock{position:fixed;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:90;display:flex;justify-content:space-between;align-items:center;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none;view-transition-name:invite-dock}
     .invite-dock > *{pointer-events:none}
     .invite-dock.is-visible{opacity:1;transform:none}
     .invite-dock.is-visible > *{pointer-events:auto}
-    .dock-right{display:flex;gap:10px;align-items:center}
-    .wish-btn{gap:7px;padding:0 15px 0 13px;font:600 13.5px/1 system-ui,sans-serif;letter-spacing:.02em;position:relative}
-    html[data-lang="pa"] .wish-btn{font-family:"Noto Sans Gurmukhi","Mukta Mahee",sans-serif;font-size:15px}
-    .wish-btn .wish-ic{width:17px;height:17px;color:#e2405a;filter:drop-shadow(0 0 6px rgba(226,64,90,.5))}
+    .dock-right{display:flex;gap:8px;align-items:center}
+    .wish-btn{gap:6px;padding:0 12px 0 11px;font:600 12.5px/1 system-ui,sans-serif;letter-spacing:.01em;position:relative;white-space:nowrap;flex:none}
+    html[data-lang="pa"] .wish-btn{font-family:"Noto Sans Gurmukhi","Mukta Mahee",sans-serif;font-size:14px}
+    .wish-btn .wish-ic{width:15px;height:15px;color:#e2405a;filter:drop-shadow(0 0 6px rgba(226,64,90,.5))}
     .wish-btn[aria-expanded="true"]{background:var(--dock-fg,#f3dca0);color:var(--dock-bg-solid,#3a060c)}
-    .wish-count{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e2405a;color:#fff;font:700 11px/20px system-ui,sans-serif;text-align:center}
-    .dock-btn{height:46px;border-radius:999px;border:1px solid var(--dock-line,rgba(214,175,92,.55));background:var(--dock-bg,rgba(58,6,12,.78));color:var(--dock-fg,#f3dca0);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,235,190,.06);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
+    .wish-count{min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:#e2405a;color:#fff;font:700 10px/17px system-ui,sans-serif;text-align:center}
+    .dock-btn{height:40px;border-radius:999px;border:1px solid var(--dock-line,rgba(214,175,92,.55));background:var(--dock-bg,rgba(58,6,12,.78));color:var(--dock-fg,#f3dca0);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -10px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,235,190,.06);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 system-ui,sans-serif;-webkit-tap-highlight-color:transparent;transition:transform .2s ease}
     .dock-btn:active{transform:scale(.94)}
     .dock-btn:focus-visible{outline:2px solid var(--dock-fg,#f3dca0);outline-offset:3px}
-    .lang-toggle{position:relative;width:96px;padding:0;display:grid;grid-template-columns:1fr 1fr}
-    .lt-opt{position:relative;z-index:2;text-align:center;transition:color .35s ease;font-size:13px;letter-spacing:.06em}
-    .lt-pa{font-family:"Noto Sans Gurmukhi","Mukta Mahee",sans-serif;font-size:15px;letter-spacing:0}
-    .lt-thumb{position:absolute;z-index:1;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--dock-fg,#f3dca0);transition:transform .42s cubic-bezier(.5,0,.2,1.25)}
+    .lang-toggle{position:relative;width:84px;padding:0;display:grid;grid-template-columns:1fr 1fr;flex:none}
+    .lt-opt{position:relative;z-index:2;text-align:center;transition:color .35s ease;font-size:12px;letter-spacing:.06em}
+    .lt-pa{font-family:"Noto Sans Gurmukhi","Mukta Mahee",sans-serif;font-size:14px;letter-spacing:0}
+    .lt-thumb{position:absolute;z-index:1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--dock-fg,#f3dca0);transition:transform .42s cubic-bezier(.5,0,.2,1.25)}
     .lang-toggle[aria-checked="false"] .lt-en,.lang-toggle[aria-checked="true"] .lt-pa{color:var(--dock-bg-solid,#3a060c)}
     .lang-toggle[aria-checked="true"] .lt-thumb{transform:translateX(100%)}
-    .music-toggle{width:46px;position:relative}
-    .music-toggle .eq{display:none;gap:3px;align-items:flex-end;height:16px}
+    .music-toggle{width:40px;position:relative;flex:none}
+    .music-toggle .eq{display:none;gap:3px;align-items:flex-end;height:14px}
     .music-toggle .eq i{display:block;width:3px;border-radius:2px;background:currentColor;animation:eqb 1s ease-in-out infinite}
     .music-toggle .eq i:nth-child(2){animation-delay:-.4s}.music-toggle .eq i:nth-child(3){animation-delay:-.2s}.music-toggle .eq i:nth-child(4){animation-delay:-.7s}
     .music-toggle.is-playing .eq{display:flex}.music-toggle.is-playing .mt-play{display:none}
-    .music-toggle .mt-icon{width:18px;height:18px}
+    .music-toggle .mt-icon{width:16px;height:16px}
     .music-toggle:not(.is-playing)::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:1px solid var(--dock-line,rgba(214,175,92,.55));animation:ring 2.2s ease-out infinite}
-    @keyframes eqb{0%,100%{height:4px}50%{height:16px}}
+    @keyframes eqb{0%,100%{height:4px}50%{height:14px}}
     @keyframes ring{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
     /* seamless language switch: a soft cross-fade of the page, the dock stays live */
     ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
@@ -560,7 +560,7 @@
     }
     function setCount(n) {
       if (!countEl) return;
-      countEl.hidden = !n; countEl.textContent = n > 99 ? "99+" : String(n);
+      countEl.hidden = !n; countEl.textContent = String(n);   // always the actual number
     }
     // remember which message is showing so it can be re-translated on a language switch
     let statusKey = "";
@@ -699,7 +699,7 @@
     };
   })();
   const WISH_CSS = `
-    .wish-pop{position:fixed;z-index:95;left:max(12px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);
+    .wish-pop{position:fixed;z-index:95;left:max(12px,env(safe-area-inset-left));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 50px);
       width:min(calc(100vw - 24px),360px);max-height:min(64svh,540px);display:flex;flex-direction:column;
       background:rgba(36,4,9,.97);border:1px solid rgba(214,175,92,.5);border-radius:18px;box-shadow:0 24px 60px -16px rgba(0,0,0,.85);
       color:#f8ecd4;font:15px/1.45 "EB Garamond","Mukta Mahee",Georgia,serif;
@@ -741,7 +741,7 @@
     .wp-status{margin:0;padding:0 16px 10px;font:12.5px/1.35 system-ui,sans-serif;color:#ffb3c0}
     .wp-status:empty{display:none}
     .wp-status[data-kind="ok"]{color:#b8e6a8}
-    @media (max-width:359px){.wish-btn{padding:0 11px 0 10px;font-size:12.5px}}
+    @media (max-width:359px){.wish-btn{padding:0 9px;gap:5px;font-size:12px}.invite-dock,.dock-right{gap:6px}.lang-toggle{width:76px}}
     .wp-send{flex:none;border:0;border-radius:999px;padding:9px 20px;background:#d6af5c;color:#2a0408;font:700 14px/1 system-ui,sans-serif;letter-spacing:.03em;cursor:pointer}
     html[data-lang="pa"] .wp-send{font-family:"Noto Sans Gurmukhi",sans-serif}
     .wp-send:disabled{opacity:.6;cursor:default}
