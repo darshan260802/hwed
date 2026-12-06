@@ -1,0 +1,10 @@
+{
+  "name": "hwed",
+  "private": true,
+  "type": "module",
+  "description": "Harsimrat & Rahul wedding invitation — static site in site/, wishes API in api/",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@upstash/redis": "^1.41.1"
+  }
+}

@@ -9,3 +9,5 @@ weddingsong.mp3
 # OS / tooling
 .DS_Store
 .vercel
+.env*
+node_modules/
