@@ -1,0 +1,11 @@
+# Raw originals — the photos still contain GPS location data, keep them private.
+# Web-safe copies (metadata stripped) live in site/assets/.
+weddingpics/
+weddingsong.mp3
+
+# Lavish review drafts
+.lavish/
+
+# OS / tooling
+.DS_Store
+.vercel
