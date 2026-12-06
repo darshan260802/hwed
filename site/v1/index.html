@@ -275,7 +275,7 @@
   <section class="hero" id="hero">
     <div class="phulkari"></div>
     <div class="dust" id="dust"></div>
-    <div class="arch" aria-hidden="true"><svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none" stroke="currentColor"><path class="arch-path" pathLength="1" d="M10 700 V300 C10 180 90 120 160 80 C180 68 192 40 200 10 C208 40 220 68 240 80 C310 120 390 180 390 300 V700" stroke-width="1.4" vector-effect="non-scaling-stroke"/><path class="arch-path" pathLength="1" d="M28 700 V306 C28 196 102 138 168 100 C186 90 196 66 200 44 C204 66 214 90 232 100 C298 138 372 196 372 306 V700" stroke-width=".8" opacity=".55" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="arch" aria-hidden="true"><svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none" stroke="currentColor"><path class="arch-path" pathLength="1" d="M10 700 V300 C10 180 90 120 160 80 C180 68 192 40 200 10 C208 40 220 68 240 80 C310 120 390 180 390 300 V700" stroke-width="1.4"/><path class="arch-path" pathLength="1" d="M28 700 V306 C28 196 102 138 168 100 C186 90 196 66 200 44 C204 66 214 90 232 100 C298 138 372 196 372 306 V700" stroke-width=".8" opacity=".55"/></svg></div>
     <div class="hero-inner">
       <div class="h-in"><div class="mool" data-i18n="mool"></div><div class="mool-sub" data-i18n="mool.sub"></div></div>
       <div class="fateh h-in" data-i18n="fateh"></div>
@@ -530,7 +530,8 @@
     gsap.set(".hero .arch", { opacity: .55 });
     gsap.set(".arch-path", { strokeDasharray: 1, strokeDashoffset: 1 });
     gsap.timeline({ defaults: { ease: "power3.out" } })
-      .to(".arch-path", { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut", stagger: .15 }, 0)
+      // draw the arch outline (left foot → peak → right foot); afterwards drop the dash so the full outline always shows
+      .to(".arch-path", { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut", stagger: .15, onComplete: () => gsap.set(".arch-path", { clearProps: "strokeDasharray,strokeDashoffset" }) }, 0)
       .fromTo(".splash .kicker", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 1 }, .3)
       .set("#medallion", { opacity: 1 }, .45)
       .fromTo(ring, { strokeDashoffset: ringLen }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, .45)
