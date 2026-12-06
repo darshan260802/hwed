@@ -23,8 +23,8 @@
   /* ---------- Photos (metadata stripped, web-sized) ----------
      pos = CSS object-position so faces stay in frame when cropped. */
   const PHOTOS = [
+    { src: asset("photos/IMG_3763.jpg"), pos: "50% 42%", w: 590,  h: 1280 }, // main photo (couple section)
     { src: asset("photos/IMG_3272.jpg"), pos: "50% 28%", w: 1200, h: 1600 },
-    { src: asset("photos/IMG_3763.jpg"), pos: "50% 45%", w: 590,  h: 1280 },
     { src: asset("photos/IMG_3751.jpg"), pos: "50% 22%", w: 1199, h: 1600 },
     { src: asset("photos/IMG_6270.jpg"), pos: "50% 78%", w: 1566, h: 1600 },
     { src: asset("photos/IMG_4399.jpg"), pos: "50% 40%", w: 900,  h: 1600 },
