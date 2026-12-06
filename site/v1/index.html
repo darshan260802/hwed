@@ -19,6 +19,8 @@
   :root{
     --oxblood:#4a0710; --oxblood-2:#5e0b16; --velvet:#2a0408; --ink:#1a0205;
     --gold:#d6af5c; --gold-2:#f3dca0; --gold-3:#9c7a35; --ivory:#f8ecd4; --rose:#b3263a;
+    --W:min(94vw, 560px, 56svh);   /* jharokha frame width (height-capped so the whole frame fits one screen on the splash) */
+    --jk-top:14px;                 /* frame inset from the hero's top & bottom */
     /* Playfair Display (names & headings, italic for names) · Marcellus (small caps) · EB Garamond (body) */
     --f-display:"Playfair Display","Noto Serif Gurmukhi",serif;
     --f-caps:"Marcellus","Noto Serif Gurmukhi",serif;
@@ -46,18 +48,21 @@
      The splash has no background of its own: it floats over the hero, whose
      velvet background and gold arch are already on screen. Opening it only
      swaps the centre content, so the colour never changes. */
-  .splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:transparent}
+  /* content sits inside the jharokha's arch opening: below the arch peak, above the balcony */
+  .splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:transparent;
+    padding:calc(var(--jk-top) + var(--W) * .45) 24px calc(var(--jk-top) + var(--W) * .325 + 12px)}
   .splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
   .splash .bloom{position:absolute;inset:0;pointer-events:none;opacity:0;
     background:radial-gradient(36% 34% at 50% 44%,rgba(255,214,150,.16),rgba(214,140,90,.05) 55%,transparent 75%)}
-  .splash .kicker{color:var(--gold-2);margin-bottom:clamp(14px,3svh,26px)}
-  .medallion{width:clamp(130px,min(42vw,26svh),200px);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
+  .splash .kicker{color:var(--gold-2);margin-bottom:clamp(10px,2.2svh,24px)}
+  .medallion{width:clamp(92px,min(34vw,16svh),170px);aspect-ratio:1;pointer-events:none;will-change:transform,opacity}
   .medallion svg{width:100%;height:100%;overflow:visible;display:block}
-  .splash-names{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:clamp(40px,9.5vw,76px);line-height:1.15;color:var(--gold-2);
-    margin:clamp(14px,3svh,26px) 0 6px;letter-spacing:-.005em;white-space:nowrap}
+  /* "Harsimrat & Rahul" is ~7.9em wide; .098W keeps it inside the arch opening (~.8W) */
+  .splash-names{font-family:"Playfair Display",serif;font-style:italic;font-weight:400;font-size:clamp(30px,min(9.5vw,var(--W) * .098),64px);line-height:1.15;color:var(--gold-2);
+    margin:clamp(10px,2.2svh,24px) 0 6px;letter-spacing:-.005em;white-space:nowrap}
   .splash-names .amp{font-family:"EB Garamond",serif;color:var(--gold);font-size:.8em;margin:0 .24em 0 .18em}
   .splash-date{font-family:var(--f-caps);letter-spacing:.32em;font-size:12px;color:rgba(243,220,160,.78);text-transform:uppercase}
-  .open-btn{appearance:none;cursor:pointer;margin-top:clamp(26px,5svh,44px);position:relative;overflow:hidden;
+  .open-btn{appearance:none;cursor:pointer;margin-top:clamp(18px,3.6svh,40px);position:relative;overflow:hidden;
     display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 38px 13px;border-radius:999px;
     border:1px solid var(--gold);color:var(--gold-2);background:linear-gradient(180deg,rgba(214,175,92,.24),rgba(214,175,92,.07));
     box-shadow:0 10px 30px -12px rgba(0,0,0,.8);transition:background .3s ease,transform .25s ease;-webkit-tap-highlight-color:transparent}
@@ -71,7 +76,7 @@
   @keyframes sheen{0%,60%{left:-70%}100%{left:130%}}
   @keyframes breathe{0%,100%{box-shadow:0 10px 30px -12px rgba(0,0,0,.8),0 0 0 0 rgba(214,175,92,0)}50%{box-shadow:0 10px 30px -12px rgba(0,0,0,.8),0 0 36px 2px rgba(214,175,92,.32)}}
   /* hidden until their intro animation runs, so nothing flashes before the script starts */
-  html.pre .splash-inner > *, html.pre .h-in, html.pre .scroll-cue, html.pre .hero .arch{opacity:0}
+  html.pre .splash-inner > *, html.pre .h-in, html.pre .scroll-cue, html.pre .jharokha{opacity:0}
 
   /* ---------- Common ---------- */
   section{position:relative;padding:clamp(80px,12vh,140px) 22px}
@@ -90,11 +95,23 @@
   @keyframes shimmer{to{background-position:-200% 0}}
 
   /* ---------- HERO ---------- */
-  .hero{min-height:100svh;display:grid;place-items:center;padding-top:110px;padding-bottom:110px;overflow:hidden}
-  .hero .arch{position:absolute;left:50%;top:50%;width:min(92vw,640px);height:min(150vh,1060px);transform:translate(-50%,-50%);color:var(--gold);opacity:.55;pointer-events:none}
-  .hero .arch svg{width:100%;height:100%}
-  .hero-inner{position:relative;text-align:center;max-width:760px}
-  .hero-inner .invite-line,.hero-inner .parents{max-width:480px}
+  /* ---------- JHAROKHA FRAME ----------
+     Three slices so it never distorts: a fixed-proportion canopy (dome, roof,
+     chajja, cusped arch), pillars that simply grow with the content, and a
+     fixed-proportion balcony. --W is the frame width; canopy = .75W tall,
+     balcony = .325W tall (from the SVG viewBoxes). */
+  .hero{min-height:100svh;display:grid;justify-items:center;align-items:start;overflow:hidden;
+    padding:calc(var(--jk-top) + var(--W) * .5) 22px calc(var(--jk-top) + var(--W) * .325 + 64px)}
+  .jharokha{position:absolute;top:var(--jk-top);bottom:var(--jk-top);left:0;right:0;margin-inline:auto;width:var(--W);
+    display:flex;flex-direction:column;color:var(--gold);opacity:.9;pointer-events:none}
+  .jharokha svg{display:block;width:100%;height:auto;overflow:visible}
+  .jharokha .jk-fill{fill:currentColor;fill-opacity:.1}
+  .jk-mid{flex:1;position:relative;min-height:0;margin-top:-1px;margin-bottom:-1px}
+  /* pillars line up with the arch's feet: x 16–28 and 372–384 of the 400-unit canopy */
+  .jk-pillar{position:absolute;top:0;bottom:0;width:3%;border-left:1.2px solid currentColor;border-right:1.2px solid currentColor;transform-origin:50% 0;
+    background:linear-gradient(90deg,transparent 46%,rgba(214,175,92,.45) 46%,rgba(214,175,92,.45) 54%,transparent 54%),linear-gradient(180deg,rgba(214,175,92,.12),rgba(214,175,92,.04))}
+  .jk-pillar.l{left:4%}.jk-pillar.r{right:4%}
+  .hero-inner{position:relative;text-align:center;width:100%;max-width:calc(var(--W) * .8)}
   .mool{font-family:var(--f-gur);font-weight:600;font-size:clamp(20px,3vw,28px);color:var(--gold-2);letter-spacing:.02em}
   .mool-sub{font-family:var(--f-caps);font-size:11px;letter-spacing:.3em;color:rgba(214,175,92,.8);margin-top:4px}
   html[data-lang="pa"] .mool-sub{font-family:var(--f-gur);letter-spacing:.05em;font-size:13px}
@@ -102,14 +119,15 @@
   .hosts{font-family:var(--f-display);font-size:clamp(22px,3vw,30px);color:var(--ivory);margin:18px 0 6px;font-weight:500}
   .invite-line{max-width:460px;margin:0 auto;color:rgba(248,236,212,.78);font-style:italic}
   html[data-lang="pa"] .invite-line{font-style:normal}
-  .name{font-family:var(--f-script);font-style:italic;font-size:clamp(44px,10vw,96px);line-height:1.1;margin:14px 0 4px;font-weight:400;letter-spacing:-.01em}
-  html[data-lang="pa"] .name{font-style:normal;font-weight:700;font-size:clamp(44px,9vw,86px);line-height:1.25;letter-spacing:0}
+  /* sized so the names always fit inside the jharokha opening (.8 × frame width) */
+  .name{font-family:var(--f-script);font-style:italic;font-size:clamp(38px,min(10vw,var(--W) * .17),78px);line-height:1.1;margin:14px 0 4px;font-weight:400;letter-spacing:-.01em}
+  html[data-lang="pa"] .name{font-style:normal;font-weight:700;font-size:clamp(34px,min(9vw,var(--W) * .14),66px);line-height:1.25;letter-spacing:0}
   /* names everywhere use Playfair italic in English */
   .cg-name > span,.closing .couple{font-style:italic}
   html[data-lang="pa"] .cg-name > span,html[data-lang="pa"] .closing .couple{font-style:normal}
   .parents{font-size:clamp(15px,1.6vw,18px);color:rgba(248,236,212,.75);max-width:440px;margin:0 auto}
   .with{font-family:var(--f-caps);color:var(--gold);letter-spacing:.4em;font-size:13px;text-transform:uppercase;margin:22px 0 4px}
-  .scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--f-caps);font-size:10px;letter-spacing:.35em;color:rgba(214,175,92,.7)}
+  .scroll-cue{position:absolute;bottom:calc(var(--jk-top) + var(--W) * .325 + 14px);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--f-caps);font-size:10px;letter-spacing:.35em;color:rgba(214,175,92,.7)}
   .scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drip 2s ease-in-out infinite;transform-origin:top}
   @keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
   .dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -275,7 +293,45 @@
   <section class="hero" id="hero">
     <div class="phulkari"></div>
     <div class="dust" id="dust"></div>
-    <div class="arch" aria-hidden="true"><svg viewBox="0 0 400 700" preserveAspectRatio="none" fill="none" stroke="currentColor"><path class="arch-path" pathLength="1" d="M10 700 V300 C10 180 90 120 160 80 C180 68 192 40 200 10 C208 40 220 68 240 80 C310 120 390 180 390 300 V700" stroke-width="1.4"/><path class="arch-path" pathLength="1" d="M28 700 V306 C28 196 102 138 168 100 C186 90 196 66 200 44 C204 66 214 90 232 100 C298 138 372 196 372 306 V700" stroke-width=".8" opacity=".55"/></svg></div>
+    <!-- Jharokha: canopy (fixed ratio) · pillars (stretch) · balcony (fixed ratio) -->
+    <div class="jharokha" aria-hidden="true">
+      <svg class="jk-cap" viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- kalash finial -->
+        <path class="jk-path" pathLength="1" d="M200 2 V11"/>
+        <circle class="jk-path jk-fill" pathLength="1" cx="200" cy="15" r="3.4"/>
+        <path class="jk-path" pathLength="1" d="M193 22 H207"/>
+        <!-- chhatri dome on its drum -->
+        <path class="jk-path jk-fill" pathLength="1" d="M178 62 C178 44 189 32 200 24 C211 32 222 44 222 62 Z"/>
+        <path class="jk-path" pathLength="1" d="M171 62 H229 M175 68 H225"/>
+        <path class="jk-path" pathLength="1" d="M182 68 V87 M200 68 V87 M218 68 V87"/>
+        <!-- curved bangla roof -->
+        <path class="jk-path" pathLength="1" d="M24 108 C100 79 300 79 376 108"/>
+        <path class="jk-path" pathLength="1" d="M62 100 C122 86 278 86 338 100" stroke-width=".8"/>
+        <!-- chajja (projecting eave) with scalloped fringe -->
+        <path class="jk-path jk-fill" pathLength="1" d="M14 108 H386 L396 122 H4 Z"/>
+        <path class="jk-path" id="jkFringe" pathLength="1" d="M6 122" stroke-width=".9"/>
+        <path class="jk-path" pathLength="1" d="M16 137 H384" stroke-width=".8"/>
+        <!-- rosettes in the spandrels -->
+        <circle class="jk-path" pathLength="1" cx="44" cy="160" r="6"/><path class="jk-path" pathLength="1" d="M44 151 V169 M35 160 H53" stroke-width=".8"/>
+        <circle class="jk-path" pathLength="1" cx="356" cy="160" r="6"/><path class="jk-path" pathLength="1" d="M356 151 V169 M347 160 H365" stroke-width=".8"/>
+        <circle class="jk-path jk-fill" pathLength="1" cx="100" cy="147" r="3.5"/><circle class="jk-path jk-fill" pathLength="1" cx="300" cy="147" r="3.5"/>
+        <!-- outer pointed arch -->
+        <path class="jk-path" pathLength="1" d="M16 300 V236 C16 180 106 150 200 142 C294 150 384 180 384 236 V300"/>
+        <!-- inner cusped (multifoil) Mughal arch -->
+        <path class="jk-path" pathLength="1" stroke-width="1.4" d="M28 300 V250 A24 24 0 0 1 40 220 A24 24 0 0 1 64 194 A24 24 0 0 1 98 177 A24 24 0 0 1 136 167 A24 24 0 0 1 172 163 Q192 163 200 155 Q208 163 228 163 A24 24 0 0 1 264 167 A24 24 0 0 1 302 177 A24 24 0 0 1 336 194 A24 24 0 0 1 360 220 A24 24 0 0 1 372 250 V300"/>
+        <!-- pillar capitals -->
+        <path class="jk-path" pathLength="1" d="M10 300 H34 M12 293 H32 M366 300 H390 M368 293 H388"/>
+      </svg>
+      <div class="jk-mid"><span class="jk-pillar l"></span><span class="jk-pillar r"></span></div>
+      <svg class="jk-base" viewBox="0 0 400 130" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <!-- balcony rail, jaali balusters, ledge and hanging brackets -->
+        <path class="jk-path jk-fill" pathLength="1" d="M10 4 H390 L398 14 H2 Z"/>
+        <path class="jk-path" id="jkJaali" pathLength="1" d="M24 46" stroke-width=".9"/>
+        <path class="jk-path jk-fill" pathLength="1" d="M8 46 H392 V56 H8 Z"/>
+        <path class="jk-path" pathLength="1" d="M16 62 H384" stroke-width=".8"/>
+        <path class="jk-path" id="jkCorbels" pathLength="1" d="M48 56"/>
+      </svg>
+    </div>
     <div class="hero-inner">
       <div class="h-in"><div class="mool" data-i18n="mool"></div><div class="mool-sub" data-i18n="mool.sub"></div></div>
       <div class="fateh h-in" data-i18n="fateh"></div>
@@ -510,9 +566,26 @@
      glides up into the ੴ line of the hero and the invitation fades in
      around it. No overlay colour, so nothing ever darkens or flashes. */
   const splash = document.getElementById("splash");
+
+  /* --- jharokha repeated details: chajja fringe, jaali balusters, hanging brackets --- */
+  document.getElementById("jkFringe").setAttribute("d", "M6 122" + " a6 6 0 0 0 12 0".repeat(32));
+  let jaali = "";
+  for (let x = 24; x < 376; x += 22) jaali += `M${x} 46 V30 a11 11 0 0 1 22 0 V46 `;
+  document.getElementById("jkJaali").setAttribute("d", jaali);
+  let corbels = "";
+  for (const c of [52, 126, 200, 274, 348])
+    corbels += `M${c - 12} 56 C${c - 12} 76 ${c - 4} 86 ${c} 100 C${c + 4} 86 ${c + 12} 76 ${c + 12} 56 M${c} 104 m-3 0 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 `;
+  document.getElementById("jkCorbels").setAttribute("d", corbels);
+
   const ring = document.querySelector(".med-draw"), ringLen = 2 * Math.PI * 70;
   ring.style.strokeDasharray = ringLen;
   const SPLASH_ITEMS = ".splash-inner > *";
+
+  // During the splash the jharokha is exactly one screen tall, so the whole frame —
+  // dome to balcony — is visible. On open it extends to the full invitation.
+  const jk = document.querySelector(".jharokha"), hero = document.getElementById("hero");
+  const JK_INSET = 14 * 2;
+  if (!RM) gsap.set(jk, { bottom: "auto", height: () => innerHeight - JK_INSET });
 
   // hero content waits, invisible, in its final layout
   gsap.set(".h-in", { opacity: 0, y: 22, filter: "blur(6px)" });
@@ -525,13 +598,19 @@
 
   function splashIntro() {
     document.documentElement.classList.remove("pre");
-    if (RM) { gsap.set([SPLASH_ITEMS, ".hero .arch"], { opacity: 1 }); ring.style.strokeDashoffset = 0; return; }
+    if (RM) { gsap.set([SPLASH_ITEMS, ".jharokha"], { opacity: 1 }); ring.style.strokeDashoffset = 0; return; }
     gsap.set(SPLASH_ITEMS, { opacity: 0 });
-    gsap.set(".hero .arch", { opacity: .55 });
-    gsap.set(".arch-path", { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(".jharokha", { opacity: .9 });
+    gsap.set(".jk-path", { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(".jk-fill", { fillOpacity: 0 });
+    gsap.set(".jk-pillar", { scaleY: 0 });
+    const clearDash = () => gsap.set(".jk-path", { clearProps: "strokeDasharray,strokeDashoffset" });
     gsap.timeline({ defaults: { ease: "power3.out" } })
-      // draw the arch outline (left foot → peak → right foot); afterwards drop the dash so the full outline always shows
-      .to(".arch-path", { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut", stagger: .15, onComplete: () => gsap.set(".arch-path", { clearProps: "strokeDasharray,strokeDashoffset" }) }, 0)
+      // the jharokha builds itself: canopy lines draw, pillars rise down from it, the balcony draws below
+      .to(".jk-cap .jk-path", { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: { amount: .5, from: "end" } }, 0)
+      .to(".jk-pillar", { scaleY: 1, duration: 1.5, ease: "power2.inOut" }, .7)
+      .to(".jk-base .jk-path", { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", stagger: .08, onComplete: clearDash }, 1.6)
+      .to(".jk-fill", { fillOpacity: .1, duration: 1.2, ease: "sine.out", clearProps: "fillOpacity" }, 1.4)
       .fromTo(".splash .kicker", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 1 }, .3)
       .set("#medallion", { opacity: 1 }, .45)
       .fromTo(ring, { strokeDashoffset: ringLen }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, .45)
@@ -568,6 +647,8 @@
       .to([".splash-names", ".splash .kicker"], { opacity: 0, y: -14, filter: "blur(6px)", duration: .6, ease: "power2.in" }, .12)
       .to("#medallion", { x: dx, y: dy, scale: s, duration: 1.15 }, .2)
       .to("#medallion", { opacity: 0, duration: .45, ease: "power1.in" }, .9)
+      // the jharokha opens up: pillars extend and the balcony glides down to the end of the invitation
+      .to(jk, { height: () => hero.offsetHeight - JK_INSET, duration: 1.5, ease: "power2.inOut", onComplete: () => gsap.set(jk, { clearProps: "height,bottom" }) }, .55)
       .add(heroIntro, .78)
       .to("#bloom", { opacity: 0, duration: 1.1, ease: "sine.inOut" }, .85)
       .add(() => petals(16), .95);
@@ -580,7 +661,7 @@
 
   // hero parallax out
   gsap.fromTo(".hero-inner", { yPercent: 0, opacity: 1 }, { yPercent: -18, opacity: .2, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.fromTo(".hero .arch", { scale: 1, opacity: .55 }, { scale: 1.25, opacity: 0, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.fromTo(".jharokha", { opacity: .9 }, { opacity: .15, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".hero", start: "center center", end: "bottom top", scrub: true } });
 
   // verse: pinned word illumination
   const words = vEl.querySelectorAll(".w");
