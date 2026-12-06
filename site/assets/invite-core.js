@@ -38,7 +38,7 @@
     home: {
       en: "Our Residence", pa: "ਸਾਡਾ ਗ੍ਰਹਿ",
       addr: "Himalayan Enclave, Backside Box Street, Badripur, Paonta Sahib – 173025",
-      map: maps("Himalayan Enclave Badripur Paonta Sahib 173025"),
+      map: "https://maps.app.goo.gl/ZgV7u6YYVcXas2ZH8", // exact pin shared by the family (30.444273, 77.610044)
     },
     silverOak: {
       en: "Silver Oak", pa: "ਸਿਲਵਰ ਓਕ",
