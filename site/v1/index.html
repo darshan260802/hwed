@@ -179,12 +179,24 @@
     .tl-item:last-child{margin-bottom:0}
   }
 
-  /* ---------- GRAND (horizontal) ---------- */
+  /* ---------- GRAND (swipe sideways; up/down keeps scrolling the page) ---------- */
   .grand{padding:0;background:radial-gradient(90% 70% at 50% 0%,#7a1020,transparent 70%),linear-gradient(180deg,#2a0408,#1a0205)}
-  .grand-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative}
+  .grand-pin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;position:relative;padding:clamp(70px,10vh,120px) 0}
   .grand-head{text-align:center;padding:0 22px;margin-bottom:clamp(18px,4vh,40px)}
-  .grand-track{display:flex;gap:22px;padding:0 max(22px,calc(50vw - 200px));will-change:transform}
-  .gcard{flex:0 0 min(80vw,400px);min-height:min(56svh,440px);display:flex;flex-direction:column;justify-content:space-between;position:relative;border-radius:200px 200px 22px 22px;padding:70px 26px 26px;text-align:center;
+  /* a native horizontal scroller: the block padding leaves room for the card glow, the negative margin takes it back */
+  .grand-track{position:relative;display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    scrollbar-width:none;padding:40px 0 44px;margin-top:-40px;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .grand-track::-webkit-scrollbar{display:none}
+  /* lenis.css contains both axes on [data-lenis-prevent-horizontal]; let vertical touch scroll carry on to the page */
+  html.lenis .grand-track{overscroll-behavior-y:auto}
+  /* mouse & trackpad: settle near a card instead of forcing every small move onto one */
+  @media (pointer:fine){.grand-track{scroll-snap-type:x proximity}}
+  /* spacers so the first and last card can sit in the middle */
+  .grand-track::before,.grand-track::after{content:"";flex:0 0 max(0px,calc(50% - min(40vw,200px) - 22px))}
+  /* the slot is the snap target, so animating the card inside it never makes the row re-snap */
+  .gslot{flex:0 0 min(80vw,400px);display:flex;scroll-snap-align:center}
+  .gcard{flex:1 1 auto;min-width:0;min-height:min(56svh,440px);display:flex;flex-direction:column;justify-content:space-between;position:relative;border-radius:200px 200px 22px 22px;padding:70px 26px 26px;text-align:center;
     background:linear-gradient(180deg,rgba(122,16,32,.75),rgba(42,4,8,.95));border:1px solid rgba(214,175,92,.45);box-shadow:0 40px 80px -40px #000}
   .gcard::before{content:"";position:absolute;inset:8px;border-radius:192px 192px 16px 16px;border:1px solid rgba(214,175,92,.2);pointer-events:none}
   .gcard .card-icon{margin:0 auto 10px;width:64px;height:64px;flex:none}
@@ -193,8 +205,19 @@
   .gcard .card-title{font-size:clamp(26px,3vw,34px)}
   .gcard.hl{border-color:var(--gold-2);box-shadow:0 0 60px -10px rgba(214,175,92,.35),0 40px 80px -40px #000}
   .gnum{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-family:var(--f-caps);font-size:11px;letter-spacing:.3em;color:rgba(214,175,92,.7)}
-  .progress{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:min(240px,50vw);height:2px;background:rgba(214,175,92,.2);border-radius:2px;overflow:hidden}
-  .progress i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+  /* swipe hint: ‹ ━── › — a thumb that slides along the bar, and a next arrow that nudges until the row is used */
+  .grand-nav{display:flex;align-items:center;justify-content:center;gap:14px}
+  .progress{position:relative;width:min(200px,42vw);height:2px;background:rgba(214,175,92,.2);border-radius:2px;overflow:hidden}
+  .progress i{position:absolute;left:0;top:0;display:block;height:100%;width:20%;background:var(--gold);border-radius:2px}
+  .gn-btn{appearance:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(214,175,92,.35);background:transparent;color:var(--gold-2);-webkit-tap-highlight-color:transparent;
+    transition:opacity .3s ease,border-color .3s ease,background .3s ease}
+  .gn-btn svg{width:14px;height:14px}
+  .gn-btn:hover:not(:disabled){border-color:var(--gold);background:rgba(214,175,92,.12)}
+  .gn-btn:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+  .gn-btn:disabled{opacity:.25;cursor:default}
+  .grand-nav:not(.used) #grandNext:not(:disabled) svg{animation:gnudge 1.8s ease-in-out infinite}
+  @keyframes gnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
 
   /* ---------- COUPLE ---------- */
   .couple-sec{text-align:center;overflow:hidden}
@@ -367,7 +390,11 @@
         <h2 class="title gold-text" data-i18n="grand"></h2>
       </div>
       <div class="grand-track" id="grandTrack"></div>
-      <div class="progress"><i id="grandProgress"></i></div>
+      <div class="grand-nav" id="grandNav">
+        <button class="gn-btn" type="button" id="grandPrev" data-i18n-aria="grand.prev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="progress"><i id="grandProgress"></i></div>
+        <button class="gn-btn" type="button" id="grandNext" data-i18n-aria="grand.next" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
   </section>
 
@@ -413,7 +440,7 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
 <!-- ?v= forces browsers to fetch the new copy after an edit; bump it whenever these files change -->
 <script src="../assets/invite-icons.js?v=5"></script>
-<script src="../assets/invite-core.js?v=5"></script>
+<script src="../assets/invite-core.js?v=6"></script>
 <script>
 (function(){
   const I = window.Invite, ICON = window.InviteIcons, RM = I.reduceMotion();
@@ -456,7 +483,7 @@
   const track = document.getElementById("grandTrack");
   I.EVENTS.filter(e => e.group === "grand").forEach((ev, i) => {
     track.insertAdjacentHTML("beforeend", `
-      <article class="gcard ${ev.highlight ? "hl" : ""}">
+      <div class="gslot"><article class="gcard ${ev.highlight ? "hl" : ""}">
         <div class="gnum">0${i + 1}</div>
         <div>
           <div class="card-icon">${ICON[ev.icon]}</div>
@@ -469,7 +496,7 @@
           <div class="card-venue" style="justify-content:center"><b data-i18n="ev.${ev.id}.venue"></b>
             <a class="dir" href="${I.VENUES[ev.venue].map}" target="_blank" rel="noopener"><span data-i18n="directions"></span> ↗</a></div>
         </div>
-      </article>`);
+      </article></div>`);
   });
 
   /* --- venues --- */
@@ -495,6 +522,38 @@
     gsap.set(b, { left: Math.random() * 100 + "%", top: Math.random() * 100 + "%", scale: .4 + Math.random() });
     gsap.to(b, { opacity: () => .3 + Math.random() * .6, y: -60 - Math.random() * 80, x: "random(-30,30)", duration: 4 + Math.random() * 5, repeat: -1, yoyo: true, ease: "sine.inOut", delay: Math.random() * 4 });
   }
+
+  /* --- grand: native sideways swipe; vertical wheel/touch keeps scrolling the page.
+     data-lenis-prevent-horizontal lets sideways trackpad gestures reach the track
+     instead of being turned into page scroll by Lenis. --- */
+  const gSlots = [...track.querySelectorAll(".gslot")], gCards = [...track.querySelectorAll(".gcard")];
+  const gNav = document.getElementById("grandNav"), gBar = document.getElementById("grandProgress");
+  const gPrev = document.getElementById("grandPrev"), gNext = document.getElementById("grandNext");
+  track.setAttribute("data-lenis-prevent-horizontal", "");
+  gBar.style.width = 100 / gSlots.length + "%";
+  const gSync = () => {
+    const max = track.scrollWidth - track.clientWidth, x = track.scrollLeft;
+    const p = max > 0 ? Math.min(1, Math.max(0, x / max)) : 0;
+    gBar.style.transform = `translateX(${p * (gSlots.length - 1) * 100}%)`;
+    gPrev.disabled = x < 4; gNext.disabled = x > max - 4;
+  };
+  const gCurrent = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    gSlots.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    return best;
+  };
+  const gGo = (dir) => {
+    const c = gSlots[Math.min(gSlots.length - 1, Math.max(0, gCurrent() + dir))];
+    gNav.classList.add("used");
+    track.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2, behavior: RM ? "auto" : "smooth" });
+  };
+  gPrev.addEventListener("click", () => gGo(-1));
+  gNext.addEventListener("click", () => gGo(1));
+  track.addEventListener("scroll", () => { gSync(); if (track.scrollLeft > 8) gNav.classList.add("used"); }, { passive: true });
+  addEventListener("resize", gSync);
+  document.addEventListener("invite:lang", () => setTimeout(gSync, 320));
+  gSync();
 
   I.setLang(I.lang, { animate: false });
   const lenis = I.smoothScroll();
@@ -637,12 +696,16 @@
     ScrollTrigger.create({ trigger: item, start: "top 60%", onEnter: () => item.classList.add("lit"), onLeaveBack: () => item.classList.remove("lit") });
   });
 
-  // grand: pinned horizontal scroll
-  const getDist = () => Math.max(0, track.scrollWidth - innerWidth);
-  gsap.to(track, { x: () => -getDist(), ease: "none",
-    scrollTrigger: { trigger: "#grandPin", start: "top top", end: () => "+=" + (getDist() + innerHeight * .35), pin: true, scrub: .8, invalidateOnRefresh: true,
-      onUpdate: (st) => gsap.set("#grandProgress", { scaleX: st.progress }) } });
-  gsap.from(".gcard", { y: 80, opacity: 0, stagger: .08, duration: 1, ease: "power3.out", scrollTrigger: { trigger: "#grand", start: "top 70%", once: true } });
+  // grand: cards drift in from the right, then the row peeks left once to show it slides
+  let gPeek = null;
+  gsap.from(gCards, { x: 90, opacity: 0, stagger: .08, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#grandTrack", start: "top 80%", once: true },
+    onComplete: () => {
+      if (track.scrollLeft > 8) return;
+      gPeek = gsap.timeline({ delay: .35 })
+        .to(gCards, { x: -36, duration: .55, ease: "power2.inOut" })
+        .to(gCards, { x: 0, duration: .9, ease: "back.out(1.7)" });
+    } });
+  track.addEventListener("scroll", () => { if (gPeek && gPeek.isActive()) gPeek.progress(1); }, { passive: true });
 
   // closing heart burst
   ScrollTrigger.create({ trigger: ".closing .couple", start: "top 80%", once: true, onEnter: () => petals(28) });
